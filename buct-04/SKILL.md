@@ -50,4 +50,4 @@ description: "Translate a supplied English abstract into Chinese with one locked
 
 ## 资源
 
-templates/abstract-schema.json（术语表、数字单位核对表、结果字段模板）、README.md、result.json（示例输出，不冒充正式案例）。核心翻译按本文规则完成。
+templates/abstract-schema.json（术语表、数字单位核对表、结果字段模板）、README.md（含最小调用示例）。核心翻译按本文规则完成。
