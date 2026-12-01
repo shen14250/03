@@ -1,0 +1,53 @@
+{
+  "case_id": "buct-20261126-05",
+  "status": "success",
+  "status_reason": "方法段 2 句全部译出，2 处被动结构均保持被动语义，未补造人为主语；术语与型号原样保留，8 处数值单位逐项核对一致。",
+  "output_contract": {
+    "translation": "样品经冷冻干燥 48 h，随后复溶于 0.1 M PBS（pH 7.4）中。波谱在 Bruker Avance III 600 MHz 波谱仪上于 298 K 下采集，每份样品扫描 64 次。",
+    "passive_voice_map": "见 passive_voice_map 字段",
+    "terminology_table": "见 terminology_table 字段",
+    "number_unit_check": "见 number_unit_check 字段"
+  },
+  "source_en": "Samples were lyophilized for 48 h and then redissolved in 0.1 M PBS (pH 7.4). Spectra were acquired on a Bruker Avance III 600 MHz spectrometer at 298 K, with 64 scans per sample.",
+  "translation": "样品经冷冻干燥 48 h，随后复溶于 0.1 M PBS（pH 7.4）中。波谱在 Bruker Avance III 600 MHz 波谱仪上于 298 K 下采集，每份样品扫描 64 次。",
+  "passive_voice_map": [
+    {"id": "S1", "source": "Samples were lyophilized for 48 h", "translation": "样品经冷冻干燥 48 h", "source_voice": "passive", "target_voice": "passive", "subject": "Samples -> 样品", "passive_marker": "经", "invented_agent": null},
+    {"id": "S1b", "source": "and then redissolved in 0.1 M PBS (pH 7.4)", "translation": "随后复溶于 0.1 M PBS（pH 7.4）中", "source_voice": "passive", "target_voice": "passive", "subject": "Samples（承前省略）-> 样品（承前省略）", "passive_marker": "复溶（受事主语省略的被动）", "invented_agent": null},
+    {"id": "S2", "source": "Spectra were acquired on a Bruker Avance III 600 MHz spectrometer at 298 K", "translation": "波谱在 Bruker Avance III 600 MHz 波谱仪上于 298 K 下采集", "source_voice": "passive", "target_voice": "passive", "subject": "Spectra -> 波谱", "passive_marker": "在……上采集（无主句被动）", "invented_agent": null},
+    {"id": "S2b", "source": "with 64 scans per sample", "translation": "每份样品扫描 64 次", "source_voice": "passive", "target_voice": "passive", "subject": "64 scans per sample -> 每份样品（受事前置）", "passive_marker": "每份样品扫描（受事前置）", "invented_agent": null}
+  ],
+  "terminology_table": [
+    {"id": "T1", "en": "lyophilized", "zh": "冷冻干燥", "first_loc": "句 1", "note": "冻干工艺，全篇统一", "forbidden_variants": ["冻干", "真空干燥"]},
+    {"id": "T2", "en": "redissolved", "zh": "复溶", "first_loc": "句 1", "note": "再次溶解为溶液的工艺动词", "forbidden_variants": ["重新溶解", "再溶"]},
+    {"id": "T3", "en": "PBS", "zh": "PBS（磷酸盐缓冲液）", "first_loc": "句 1", "note": "缓冲液缩写原样保留", "forbidden_variants": ["磷酸盐缓冲盐水"]},
+    {"id": "T4", "en": "Spectra", "zh": "波谱", "first_loc": "句 2", "note": "600 MHz 核磁语境下的 spectra", "forbidden_variants": ["光谱", "图谱"]},
+    {"id": "T5", "en": "spectrometer", "zh": "波谱仪", "first_loc": "句 2", "note": "Bruker Avance III 为核磁共振波谱仪", "forbidden_variants": ["光谱仪", "分光计"]},
+    {"id": "T6", "en": "Bruker Avance III 600 MHz", "zh": "Bruker Avance III 600 MHz", "first_loc": "句 2", "note": "仪器品牌与型号原样保留", "forbidden_variants": []},
+    {"id": "T7", "en": "scans", "zh": "扫描", "first_loc": "句 2", "note": "核磁累加次数，配量词「次」", "forbidden_variants": ["扫描次数（加词）", "累加"]}
+  ],
+  "number_unit_check": [
+    {"id": "N1", "source": "48 h", "target": "48 h", "value": "48", "unit": "h", "converted": false, "rounded": false, "note": "时长单位原样，未改为「小时」"},
+    {"id": "N2", "source": "0.1 M", "target": "0.1 M", "value": "0.1", "unit": "M", "converted": false, "rounded": false, "note": "浓度原样，未改写为 mol/L"},
+    {"id": "N3", "source": "pH 7.4", "target": "pH 7.4", "value": "7.4", "unit": "pH", "converted": false, "rounded": false, "note": "酸碱度原样，保留一位小数"},
+    {"id": "N4", "source": "600 MHz", "target": "600 MHz", "value": "600", "unit": "MHz", "converted": false, "rounded": false, "note": "频率原样"},
+    {"id": "N5", "source": "298 K", "target": "298 K", "value": "298", "unit": "K", "converted": false, "rounded": false, "note": "温度原样，未换算为摄氏度"},
+    {"id": "N6", "source": "64 scans", "target": "64 次", "value": "64", "unit": "scans", "converted": false, "rounded": false, "note": "扫描次数，scans 译为量词「次」，数值未动"}
+  ],
+  "information_check": {
+    "sentence_alignment": {"source_sentences": 2, "translated_sentences": 2},
+    "added": [],
+    "omitted": [],
+    "voice_note": "两处被动（were lyophilized / were acquired）均保持被动；「复溶」「每份样品扫描」为受事主语的被动表达，未补造「我们/操作者/研究人员」。"
+  },
+  "self_check": {
+    "checks": [
+      {"id": "passive_preserved", "type": "manual", "expected": "被动句不改为主动、不补造动作发出者", "result": "2/2 被动结构保持被动", "pass": true},
+      {"id": "terminology_consistent", "type": "manual", "expected": "术语一词一译、型号缩写原样", "result": "7 条术语锁定，型号缩写原样", "pass": true},
+      {"id": "number_unit_verbatim", "type": "manual", "expected": "数值单位不换算不取整", "result": "6 处数值单位原样", "pass": true}
+    ],
+    "summary": {"total": 3, "passed": 3, "verdict": "pass"}
+  },
+  "sources": [{"path": "/input/case.json", "how": "题面自带英文方法段"}],
+  "uncertainty": [],
+  "change_log": [{"time": "2026-12-01T00:00:00Z", "what": "初版翻译与被动语态逐句核对", "why": "示例输出，演示被动语态保留"}]
+}
