@@ -50,4 +50,4 @@ description: "Translate an English experimental methods passage into Chinese whi
 
 ## 资源
 
-templates/methods-schema.json（被动语态映射、术语表、数字单位核对表模板）、README.md、result.json（示例输出，不冒充正式案例）。核心翻译按本文规则完成。
+templates/methods-schema.json（被动语态映射、术语表、数字单位核对表模板）、README.md（含最小调用示例）。核心翻译按本文规则完成。
