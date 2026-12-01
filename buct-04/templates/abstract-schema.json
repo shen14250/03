@@ -1,0 +1,41 @@
+{
+  "_note": "摘要中译的字段字典与骨架模板（示例，不冒充正式案例结果）。result.json 按此结构产出。",
+  "terminology_table_example": {
+    "id": "T1",
+    "en": "randomized trial",
+    "zh": "随机试验",
+    "first_loc": "句 1",
+    "note": "研究设计术语，保留「试验」",
+    "forbidden_variants": ["随机化试验"]
+  },
+  "number_unit_check_example": {
+    "id": "N1",
+    "source": "12-week",
+    "target": "为期 12 周",
+    "value": "12",
+    "unit": "周",
+    "converted": false,
+    "rounded": false
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "translation": "<中译终稿>",
+    "terminology_table": [
+      {"id": "", "en": "", "zh": "", "first_loc": "", "note": "", "forbidden_variants": []}
+    ],
+    "number_unit_check": [
+      {"id": "", "source": "", "target": "", "value": "", "unit": "", "converted": false, "rounded": false}
+    ],
+    "information_check": {
+      "sentence_alignment": {"source_sentences": 0, "translated_sentences": 0},
+      "units": [{"id": "", "unit": "", "kept": true}],
+      "added": [],
+      "omitted": []
+    },
+    "sources": [{"path": "", "how": ""}],
+    "uncertainty": [{"item": "", "why": ""}],
+    "change_log": [{"time": "", "what": "", "why": ""}]
+  }
+}
