@@ -54,4 +54,4 @@ description: "Check a paragraph translation with a supplied glossary by translat
 
 ## 资源
 
-templates/backtranslation-schema.json（术语锁定、差异点、修正、二次回译字段模板）、README.md、result.json（示例输出，不冒充正式案例）。核心比对按本文规则完成。
+templates/backtranslation-schema.json（术语锁定、差异点、修正、二次回译字段模板）、README.md（含最小调用示例）。核心比对按本文规则完成。
