@@ -1,12 +1,13 @@
 {
-  "case_id": "buct-20261126-04",
+  "case_id": "example",
   "status": "success",
-  "status_reason": "摘要 3 句全部译出，8 条术语锁定唯一译名，7 处数值与 6 组数值单位对原样保留，9 个信息单元无增删，3 组负向对照全部被对应检查拦截。",
+  "status_reason": "示意示例：演示本 Skill 的产出形态与字段结构，非正式案例结果",
   "output_contract": {
     "translation": "本文报告一项为期 12 周的随机试验，240 例受试者接受 5 mg/day 的化合物 X。主要终点 LDL-C 降幅达到 18.4%，安慰剂组为 6.1%（p<0.001）。治疗组不良事件发生率为 9.2%。",
     "terminology_table": "见 terminology_table 字段",
     "number_unit_check": "见 number_unit_check 字段",
-    "information_check": "见 information_check 字段"
+    "information_check": "见 information_check 字段",
+    "_note": "示意示例字段，正式案例的 output_contract 以 /input/case.json 为准"
   },
   "source_en": "We report a 12-week randomized trial of 240 participants receiving 5 mg/day of compound X. The primary endpoint, LDL-C reduction, reached 18.4% versus 6.1% in placebo (p<0.001). Adverse events occurred in 9.2% of the treatment arm.",
   "translation": "本文报告一项为期 12 周的随机试验，240 例受试者接受 5 mg/day 的化合物 X。主要终点 LDL-C 降幅达到 18.4%，安慰剂组为 6.1%（p<0.001）。治疗组不良事件发生率为 9.2%。",
@@ -310,5 +311,6 @@
       "what": "初版翻译与逐项核对",
       "why": "示例输出，演示术语锁定与数字单位保真"
     }
-  ]
+  ],
+  "_note": "示意示例，非正式案例结果，不冒充正式案例答案"
 }
