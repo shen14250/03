@@ -1,0 +1,7 @@
+# 术语表模板（TSV，制表符分隔；# 开头为注释行，脚本忽略）
+# 列：source_term<TAB>canonical_translation<TAB>scope/note<TAB>first_loc
+# 规则：一词一译；首次出现处定名并全篇一致；单位/化学式/元素符号/软件名保留不译
+# 示例（示意，非正式案例）：
+quantum-dot light-emitting diode	量子点发光二极管	QD-LED 缩写首次给出	p.1 title
+carrier-capturing injection	载流子俘获注入	注入机制术语	p.1 abstract
+electron mobility	电子迁移率	正文统一使用	p.3 ¶2
