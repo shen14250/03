@@ -1,0 +1,30 @@
+{
+  "_note": "字段骨架，不是正式案例答案；所有占位符均须替换为本次实际翻译结果。",
+  "case_id": "<from /input/case.json>",
+  "status": "success | partial | failed",
+  "status_reason": "<完成范围与状态原因>",
+  "output_contract": {},
+  "translation": [
+    {
+      "id": "P001",
+      "page": "<原文页码或 null>",
+      "para": "<原段落号>",
+      "kind": "title | abstract | heading | body | caption | table | conclusion",
+      "source": "<逐字原文>",
+      "text": "<对应译文>",
+      "note": "<本段术语、关系或补译依据；无需说明时留空字符串>"
+    }
+  ],
+  "terminology_table": [
+    {
+      "source_term": "<原文术语>",
+      "canonical": "<锁定译名>",
+      "note": "<语境与保留不译规则>",
+      "first_loc": "<首次出现位置>"
+    }
+  ],
+  "sources": [{"path": "<实际材料路径>", "how": "<读取方式>"}],
+  "evidence": [{"paragraph_id": "P001", "locator": "<页码与段落或图表位置>"}],
+  "uncertainty": [{"item": "<待核或缺失项>", "why": "<原因>", "action": "<处置>"}],
+  "change_log": [{"time": "<ISO 时间>", "what": "<改动>", "why": "<原因>"}]
+}
