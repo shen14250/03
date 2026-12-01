@@ -14,7 +14,6 @@
 ```
 SKILL.md                      Skill 本体（规则、工作流、自检、异常处理）
 templates/methods-schema.json 被动语态映射、术语表、数字单位核对表模板
-result.json                   示例输出（演示本 Skill 的产出形态）
 README.md                     本文档
 ```
 
@@ -27,11 +26,35 @@ README.md                     本文档
 5. 逐句翻译保持被动，记录每句语态映射。
 6. 写 /app/output/result.json，含 translation、passive_voice_map、terminology_table、number_unit_check。
 
+## 最小调用示例
+
+以下为示意示例，非正式案例结果。正式案例的 source 与 output_contract 以平台提供的 /input/case.json 为准。
+
+```json
+{
+  "case_id": "example",
+  "status": "success",
+  "output_contract": {
+    "translation": "<中译终稿>"
+  },
+  "translation": "<中译终稿>",
+  "passive_voice_map": [
+    {"id": "S1", "source": "<原文被动句>", "translation": "<译文被动句>", "source_voice": "passive", "target_voice": "passive", "passive_marker": "经|由|在……上", "invented_agent": null}
+  ],
+  "terminology_table": [
+    {"id": "T1", "en": "<原文术语>", "zh": "<锁定译名>", "note": "<备注>"}
+  ],
+  "number_unit_check": [
+    {"id": "N1", "source": "<原文片段>", "target": "<译文落点>", "value": "<数值>", "unit": "<单位>", "converted": false, "rounded": false}
+  ]
+}
+```
+
 ## 输出约定
 
-result.json 必含 case_id、status、output_contract 全字段、translation、passive_voice_map、terminology_table、number_unit_check、sources、uncertainty、change_log。示例见根目录 result.json。
+result.json 必含 case_id、status、output_contract 全字段、translation、passive_voice_map、terminology_table、number_unit_check、sources、uncertainty、change_log。结构见 templates/methods-schema.json。
 
 ## 限制
 
 - 被动语义是硬约束：不得用主动句替换被动句。
-- 正式案例由平台提供；本仓库 result.json 仅为演示输出形态，不冒充正式案例答案。
+- 不预置任何正式案例答案；示意示例仅用于说明产出形态。
