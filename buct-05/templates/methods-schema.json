@@ -1,0 +1,48 @@
+{
+  "_note": "方法段英译中的字段字典与骨架模板（示例，不冒充正式案例结果）。result.json 按此结构产出。",
+  "passive_voice_map_example": {
+    "id": "S1",
+    "source": "Samples were lyophilized for 48 h",
+    "translation": "样品经冷冻干燥 48 h",
+    "source_voice": "passive",
+    "target_voice": "passive",
+    "subject": "Samples -> 样品",
+    "passive_marker": "经",
+    "invented_agent": null
+  },
+  "terminology_table_example": {
+    "id": "T1",
+    "en": "lyophilized",
+    "zh": "冷冻干燥",
+    "first_loc": "句 1",
+    "note": "冻干工艺标准译名",
+    "forbidden_variants": ["冻干", "冷冻干燥处理"]
+  },
+  "number_unit_check_example": {
+    "id": "N1",
+    "source": "48 h",
+    "target": "48 h",
+    "value": "48",
+    "unit": "h",
+    "converted": false,
+    "rounded": false
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "translation": "<中译终稿>",
+    "passive_voice_map": [
+      {"id": "", "source": "", "translation": "", "source_voice": "passive|active", "target_voice": "passive|active", "subject": "", "passive_marker": "", "invented_agent": null}
+    ],
+    "terminology_table": [
+      {"id": "", "en": "", "zh": "", "first_loc": "", "note": "", "forbidden_variants": []}
+    ],
+    "number_unit_check": [
+      {"id": "", "source": "", "target": "", "value": "", "unit": "", "converted": false, "rounded": false}
+    ],
+    "sources": [{"path": "", "how": ""}],
+    "uncertainty": [{"item": "", "why": ""}],
+    "change_log": [{"time": "", "what": "", "why": ""}]
+  }
+}
