@@ -1,0 +1,34 @@
+{
+  "_note": "术语表驱动回译检查的字段字典与骨架模板（示例，不冒充正式案例结果）。result.json 按此结构产出。",
+  "glossary_example": {
+    "source_term": "attention",
+    "zh_term": "注意力",
+    "locked": true
+  },
+  "difference_example": {
+    "id": "D1",
+    "location": "句 2 短语 benchmark score",
+    "type": "term_drift",
+    "original": "benchmark score",
+    "back_translation": "baseline score",
+    "affects_meaning": true,
+    "description": "基准被回译漂移为基线，改变评价对象",
+    "correction": "回译应为 benchmark score，与术语表 benchmark=基准 保持一致"
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "glossary": [{"source_term": "", "zh_term": "", "locked": true}],
+    "translation_cn": "<首译中文>",
+    "back_translation_en": "<回译英文>",
+    "differences": [
+      {"id": "", "location": "", "type": "term_drift|meaning_shift|info_added|info_dropped|relation_changed|number_unit_changed|reference_shift|order_shift", "original": "", "back_translation": "", "affects_meaning": true, "description": "", "correction": ""}
+    ],
+    "corrections": [{"id": "", "target": "", "change": "", "reason": ""}],
+    "second_round": {"back_translation_en": "", "remaining_differences": [], "converged": true},
+    "sources": [{"path": "", "how": ""}],
+    "uncertainty": [{"item": "", "why": ""}],
+    "change_log": [{"time": "", "what": "", "why": ""}]
+  }
+}
