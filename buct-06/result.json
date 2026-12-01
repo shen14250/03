@@ -1,0 +1,75 @@
+{
+  "case_id": "buct-20261126-06",
+  "status": "success",
+  "status_reason": "术语表 3 对「英文=中文」全部锁定，首译逐句对应无增删，回译暴露 3 处差异（1 处术语漂移、2 处轻微同义），逐条给修正并二次回译复核，差异收敛。",
+  "output_contract": {
+    "glossary": "见 glossary 字段",
+    "translation_cn": "见 translation_cn 字段",
+    "back_translation_en": "见 back_translation_en 字段",
+    "differences": "见 differences 字段",
+    "corrections": "见 corrections 字段"
+  },
+  "glossary": [
+    {"source_term": "attention", "zh_term": "注意力", "locked": true},
+    {"source_term": "token", "zh_term": "词元", "locked": true},
+    {"source_term": "benchmark", "zh_term": "基准", "locked": true}
+  ],
+  "source_en": "The model applies attention to every token before computing the score on a standard benchmark.",
+  "translation_cn": "该模型将注意力应用于每个词元，然后再计算其在标准基准上的得分。",
+  "back_translation_en": "The model applies attention to each token and then computes its score on a standard baseline.",
+  "differences": [
+    {
+      "id": "D1",
+      "location": "句尾 standard benchmark",
+      "type": "term_drift",
+      "original": "benchmark",
+      "back_translation": "baseline",
+      "affects_meaning": true,
+      "description": "术语表 benchmark=基准，回译却写成 baseline（基线），把「基准评测」漂移为「基线对照」，改变评价对象。",
+      "correction": "回译必须回到术语表同词 benchmark，改为 on a standard benchmark。"
+    },
+    {
+      "id": "D2",
+      "location": "句中 every token",
+      "type": "meaning_shift",
+      "original": "every token",
+      "back_translation": "each token",
+      "affects_meaning": false,
+      "description": "every 与 each 都表逐个，语义等价，属轻微同义改写，不影响命题。",
+      "correction": "可保留 each token；若要求逐字回译，恢复为 every token。"
+    },
+    {
+      "id": "D3",
+      "location": "句中 before computing -> and then computes",
+      "type": "order_shift",
+      "original": "before computing the score",
+      "back_translation": "and then computes the score",
+      "affects_meaning": false,
+      "description": "before 的时序关系回译为 and then，先后顺序仍保持（先应用注意力、再计算得分），语义等价。",
+      "correction": "为严格保真，可回译为 before computing the score。"
+    }
+  ],
+  "corrections": [
+    {"id": "C1", "target": "back_translation_en", "change": "把 baseline 改回 benchmark", "reason": "术语表 benchmark=基准 是硬约束，回译不得漂移为 baseline"},
+    {"id": "C2", "target": "back_translation_en", "change": "把 each token 恢复为 every token", "reason": "逐字回译保真，减少同义改写"},
+    {"id": "C3", "target": "back_translation_en", "change": "把 and then computes 恢复为 before computing", "reason": "保留 before 的时序关系字面"}
+  ],
+  "second_round": {
+    "back_translation_en": "The model applies attention to every token before computing the score on a standard benchmark.",
+    "remaining_differences": [],
+    "converged": true,
+    "note": "修正后二次回译与原文逐词对齐，3 处差异全部收敛。"
+  },
+  "self_check": {
+    "checks": [
+      {"id": "glossary_locked", "type": "manual", "expected": "3 对术语严格按给定译名且回译同词", "result": "3/3 锁定", "pass": true},
+      {"id": "translation_complete", "type": "manual", "expected": "首译逐句对应、无增删", "result": "1 句对 1 句、无增删", "pass": true},
+      {"id": "differences_listed", "type": "manual", "expected": "每处差异列类型位置原因修正", "result": "3 处差异逐条列出", "pass": true},
+      {"id": "second_round_converged", "type": "manual", "expected": "修正后二次回译复核收敛", "result": "差异收敛", "pass": true}
+    ],
+    "summary": {"total": 4, "passed": 4, "verdict": "pass"}
+  },
+  "sources": [{"path": "/input/case.json", "how": "题面自带术语表与英文段落"}],
+  "uncertainty": [],
+  "change_log": [{"time": "2026-12-01T00:00:00Z", "what": "初版回译检查与二次复核", "why": "示例输出，演示术语表驱动的回译差异检测"}]
+}
