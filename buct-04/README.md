@@ -13,7 +13,6 @@
 ```
 SKILL.md                        Skill 本体（规则、工作流、自检、异常处理）
 templates/abstract-schema.json  术语表、数字单位核对表、结果字段模板
-result.json                     示例输出（演示本 Skill 的产出形态）
 README.md                       本文档
 ```
 
@@ -26,11 +25,37 @@ README.md                       本文档
 5. 增删自查，逐信息单元确认在位。
 6. 写 /app/output/result.json，含 translation、terminology_table、number_unit_check、information_check。
 
+## 最小调用示例
+
+以下为示意示例，非正式案例结果。正式案例的 source 与 output_contract 以平台提供的 /input/case.json 为准。
+
+```json
+{
+  "case_id": "example",
+  "status": "success",
+  "output_contract": {
+    "translation": "<中译终稿>"
+  },
+  "translation": "<中译终稿>",
+  "terminology_table": [
+    {"id": "T1", "en": "<原文术语>", "zh": "<锁定译名>", "note": "<备注>"}
+  ],
+  "number_unit_check": [
+    {"id": "N1", "source": "<原文片段>", "target": "<译文落点>", "value": "<数值>", "unit": "<单位>", "converted": false, "rounded": false}
+  ],
+  "information_check": {
+    "sentence_alignment": {"source_sentences": 0, "translated_sentences": 0},
+    "added": [],
+    "omitted": []
+  }
+}
+```
+
 ## 输出约定
 
-result.json 必含 case_id、status、output_contract 全字段、translation、terminology_table、number_unit_check、information_check、sources、uncertainty、change_log。示例见根目录 result.json。
+result.json 必含 case_id、status、output_contract 全字段、translation、terminology_table、number_unit_check、information_check、sources、uncertainty、change_log。结构见 templates/abstract-schema.json。
 
 ## 限制
 
 - 翻译忠实于原文，术语表是硬约束，数字单位不换算不取整。
-- 正式案例由平台提供；本仓库 result.json 仅为演示输出形态，不冒充正式案例答案。
+- 不预置任何正式案例答案；示意示例仅用于说明产出形态。
