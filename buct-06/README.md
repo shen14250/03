@@ -14,7 +14,6 @@
 ```
 SKILL.md                          Skill 本体（规则、工作流、自检、异常处理）
 templates/backtranslation-schema.json  术语锁定、差异点、修正、二次回译字段模板
-result.json                       示例输出（演示本 Skill 的产出形态）
 README.md                         本文档
 ```
 
@@ -28,11 +27,38 @@ README.md                         本文档
 6. 修正后二次回译复核收敛。
 7. 写 /app/output/result.json，含 glossary、translation_cn、back_translation_en、differences、corrections、second_round。
 
+## 最小调用示例
+
+以下为示意示例，非正式案例结果。正式案例的 glossary 与 source 以平台提供的 /input/case.json 为准。
+
+```json
+{
+  "case_id": "example",
+  "status": "success",
+  "output_contract": {
+    "glossary": "见 glossary 字段",
+    "differences": "见 differences 字段"
+  },
+  "glossary": [
+    {"source_term": "<英文>", "zh_term": "<中文>", "locked": true}
+  ],
+  "translation_cn": "<首译中文>",
+  "back_translation_en": "<回译英文>",
+  "differences": [
+    {"id": "D1", "location": "<位置>", "type": "term_drift", "original": "<原文>", "back_translation": "<回译>", "affects_meaning": true, "correction": "<修正>"}
+  ],
+  "corrections": [
+    {"id": "C1", "target": "back_translation_en", "change": "<改动>", "reason": "<原因>"}
+  ],
+  "second_round": {"back_translation_en": "<二次回译>", "remaining_differences": [], "converged": true}
+}
+```
+
 ## 输出约定
 
-result.json 必含 case_id、status、output_contract 全字段、glossary、translation_cn、back_translation_en、differences、corrections、second_round、sources、uncertainty、change_log。示例见根目录 result.json。
+result.json 必含 case_id、status、output_contract 全字段、glossary、translation_cn、back_translation_en、differences、corrections、second_round、sources、uncertainty、change_log。结构见 templates/backtranslation-schema.json。
 
 ## 限制
 
 - 术语表是硬约束，回译不得替换同义词掩盖漂移。
-- 正式案例由平台提供；本仓库 result.json 仅为演示输出形态，不冒充正式案例答案。
+- 不预置任何正式案例答案；示意示例仅用于说明产出形态。
